@@ -1,4 +1,8 @@
-__pycache__/
-.pytest_cache/
 *.pyc
-*.pyo
+*.pyonode_modules/
+.env
+.env.*
+.pytest_cache/
+.venv/
+__pycache__/
+dist/*.tmp

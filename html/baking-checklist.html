@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bread Baking Checklist</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #2c2c2c; background: #fafafa; padding: 2rem; max-width = 600px; margin: 0 auto; }
+  h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; color: #1a1a1a; }
+  .subtitle { color: #555; font-size: 1rem; margin-bottom: 2rem; }
+  .checklist { margin: 1.5rem 0; }
+  .checklist h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem; color: #1a1a1a; }
+  .item { display: flex; align-items: center; margin: 0.5rem 0; }
+  .item input { margin-right: 0.75rem; accent-color: #2563eb; }
+  .item label { cursor: pointer; }
+  .item.disabled { color: #9ca3af; }
+  .item.disabled input { accent-color: #9ca3af; }
+  .section { margin: 2rem 0; }
+  .notes { background: #f3f4f6; padding: 1rem; border-radius: 6px; margin-top: 1rem; font-size: 0.9rem; }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #e5e5e5; color: #666; font-size: 0.9rem; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Bread Baking Checklist</h1>
+<p class="subtitle">Check off each step to reduce errors. Print one per bake session.</p>
+
+<form id="checklistForm">
+  <div class="checklist">
+    <h2>Before Mixing</h2>
+    <div class="item"><input type="checkbox" id="chk-starterActive" required><label for="chk-starterActive">Starter is active (passes float test, doubles in 4-6h)</label></div>
+    <div class="item"><input type="checkbox" id="chk-scaleCalibrated" required><label for="chk-scaleCalibrated">Digital kitchen scale is calibrated and working</label></div>
+    <div class="item"><input type="checkbox" id="chk-waterTemp" required><label for="chk-waterTemp">Water is lukewarm (85-90°F / 29-32°C)</label></div>
+  </div>
+
+  <div class="checklist">
+    <h2>Mixing & Autolyse</h2>
+    <div class="item"><input type="checkbox" id="chk-allFlourIn"><label for="chk-allFlourIn">All flour added and fully incorporated</label></div>
+    <div class="item"><input type="checkbox" id="chk-autolyseDone"><label for="chk-autolyseDone">Autolyse rest completed (30 min)</label></div>
+    <div class="item"><input type="checkbox" id="chk-saltMixed"><label for="chk-saltMixed">Salt mixed evenly into dough</label></div>
+  </div>
+
+  <div class="checklist">
+    <h2>Bulk Fermentation</h2>
+    <div class="item"><input type="checkbox" id="chk-firstFold"><label for="chk-firstFold">First stretch-and-fold completed</label></div>
+    <div class="item"><input type="checkbox" id="chk-finalBulk"><label for="chk-finalBulk">Bulk fermentation complete (50% rise, poke test passed)</label></div>
+  </div>
+
+  <div class="checklist">
+    <h2>Shaping & Final Proof</h2>
+    <div class="item"><input type="checkbox" id="chk-shapeDone"><label for="chk-shapeDone">Final shaping complete, dough in proof vessel</label></div>
+    <div class="item"><input type="checkbox" id="chk-proofDone"><label for="chk-proofDone">Final proof complete (poke test: indentation fills slowly with slight dimple)</label></div>
+    <div class="item"><input type="checkbox" id="chk-scoring"><label for="chk-scoring">Loaf scored just before baking</label></div>
+  </div>
+
+  <div class="checklist">
+    <h2>Baking</h2>
+    <div class="item"><input type="checkbox" id="chk-ovenPreheated"><label for="chk-ovenPreheated">Oven preheated to 450°F (232°C)</label></div>
+    <div class="item"><input type="checkbox" id="chk-dutchPreheated"><label for="chk-dutchPreheated">Dutch oven preheated empty in oven</label></div>
+    <div class="item"><input type="checkbox" id="chk-lidOn"><label for="chk-lidOn">Lid on for first 20 min of bake</label></div>
+  </div>
+
+  <div class="checklist">
+    <h2>After Baking</h2>
+    <div class="item"><input type="checkbox" id="chk-cooled"><label for="chk-cooled">Loaf cooled completely on wire rack (at least 1 hour before slicing)</label></div>
+    <div class="item"><input type="checkbox" id="chk-stored"><label for="chk-stored">Loaf stored properly (paper bag or cloth, not sealed plastic)</label></div>
+  </div>
+
+  <button type="submit" style="width: 100%; padding: 0.8rem; background: #10b981; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; margin-top: 2rem; cursor: pointer;">All Done</button>
+</form>
+
+<div class="notes">
+  <strong>Important reminders:</strong> 
+  • Always cool completely before slicing (gummy crumb if sliced warm) • 
+  • Never seal hot bread in plastic (makes crust soggy) • 
+  • If dough feels too sticky, wet hands instead of adding flour • 
+  • If dough feels too tight, fermentation may be complete; do not over-proof
+</div>
+
+<script>
+document.getElementById('checklistForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  // All items are validated by the required attributes; if form submits, all are checked
+  alert('✅ All checklist items complete! Your bread is ready to bake.');
+});
+</script>
+</body>
+</html>

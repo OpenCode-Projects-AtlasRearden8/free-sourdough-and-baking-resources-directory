@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sourdough Formula Template</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #2c2c2c; background: #fafafa; padding: 2rem; max-width: 600px; margin: 0 auto; }
+  h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; color: #1a1a1a; text-align: center; }
+  .subtitle { color: #555; font-size: 1rem; text-align: center; margin-bottom: 2rem; }
+  .form-group { margin: 1.5rem 0; }
+  .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+  .form-group input { width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; font-family: inherit; background: white; }
+  .form-group input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px #eff6ff; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .form-row .form-group { margin: 0; }
+  .result-card { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 2rem; margin-top: 2rem; display: none; }
+  .result-card.show { display: block; }
+  .result-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem; align-items: center; margin: 0.5rem 0; font-size: 1rem; }
+  .result-label { color: #374151; }
+  .result-value { font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; color: #1a1a1a; font-weight: 600; min-width: 80px; text-align: right; }
+  .result-percent { color: #6b7280; font-size: 0.85rem; margin-left: 0.5rem; }
+  .flour-weight-input { text-align: center; }
+  .save-btn { width: 100%; padding: 1rem; background: #2563eb; color: white; border: none; border-radius: 6x; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1rem; }
+  .save-btn:hover { background: #1d4ed8; }
+  .note { color: #666; font-size: 0.8rem; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<h1>Sourdough Formula Template</h1>
+<p class="subtitle">Design your own bread recipe using baker's percentage. All calculations done offline in your browser.</p>
+
+<form id="formForm">
+  <div class="form-group">
+    <label for="totalFlour">Total flour weight (g)</label>
+    <input type="number" id="totalFlour" class="flour-weight-input" min="1" value="1000" required>
+  </div>
+
+  <div class="form-group">
+    <label for="hydrationPct">Water (%)</label>
+    <input type="number" id="hydrationPct" class="percentage-input" min="1" max="100" value="72" required>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="saltPct">Salt (%)</label>
+      <input type="number" id="saltPct" class="percentage-input" min="0" max="10" value="2" required>
+    </div>
+    <div class="form-group">
+      <label for="yeastPct">Yeast (%)</label>
+      <input type="number" id="yeastPct" class="percentage-input" min="0" max="10" value="1" required>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="starterPct">Starter (% of flour)</label>
+    <input type="number" id="starterPct" class="percentage-input" min="0" max="50" value="20" required>
+  </div>
+
+  <div class="form-group">
+    <label for="oliveOilPct">Olive oil (%)</label>
+    <input type="number" id="oliveOilPct" class="percentage-input" min="0" max="10" value="0">
+  </div>
+
+  <div class="form-group">
+    <label for="sugarPct">Sugar/honey (%)</label>
+    <input type="number" id="sugarPct" class="percentage-input" min="0" max="15" value="0">
+  </div>
+
+  <button type="submit" class="btn">Generate Formula</button>
+</form>
+
+<div id="result" class="result-card">
+  <h2>Recipe Formula</h2>
+  <div id="formulaOutput"></div>
+  <div id="ingredientRows"></div>
+  <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e5e5; color: #666; font-size: 0.9rem;">
+    <strong>Total dough weight:</strong> <span id="totalWeight"></span>
+  </div>
+</div>
+
+<script>
+document.getElementById('formForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const totalFlour = parseFloat(document.getElementById('totalFlour').value);
+  const hydration = parseFloat(document.getElementById('hydrationPct').value);
+  const salt = parseFloat(document.getElementById('saltPct').value);
+  const yeast = parseFloat(document.getElementById('yeastPct').value);
+  const starter = parseFloat(document.getElementById('starterPct').value);
+  const oliveOil = parseFloat(document.getElementById('oliveOilPct').value);
+  const sugar = parseFloat(document.getElementById('sugarPct').value);
+  
+  const water = totalFlour * hydration / 100;
+  const saltW = totalFlour * salt / 100;
+  const yeastW = totalFlour * yeast / 100;
+  const starterW = totalFlour * starter / 100;
+  const oliveOilW = totalFlour * oliveOil / 100;
+  const sugarW = totalFlour * sugar / 100;
+  
+  const totalWeight = totalFlour + water + saltW + yeastW + starterW + oliveOilW + sugarW;
+  
+  // Display formula summary
+  const formulaOutput = `<p><strong>Hydration:</strong> ${hydration}% | <strong>Salt:</strong> ${salt}% | <strong>Yeast:</strong> ${yeast}% | <strong>Starter:</strong> ${starter}% | <strong>Olive oil:</strong> ${oliveOil}% | <strong>Sugar:</strong> ${sugar}%</p>`;
+  document.getElementById('formulaOutput').innerHTML = formulaOutput;
+  
+  // Generate ingredient rows
+  const ingredients = [
+    ['Flour', totalFlour],
+    ['Water', water],
+    ['Salt', saltW],
+    ['Yeast', yeastW],
+    ['Starter', starterW],
+    ['Olive oil', oliveOilW],
+    ['Sugar/honey', sugarW],
+    ['Total dough', totalWeight]
+  ];
+  
+  const rowsDiv = document.getElementById('ingredientRows');
+  rowsDiv.innerHTML = '';
+  ingredients.forEach(([label, weight]) => {
+    const div = document.createElement('div');
+    div.className = 'result-row';
+    div.innerHTML = `<span class="result-label">${label}</span><span class="result-value">${weight.toFixed(1)}g</span><span class="result-percent">${(weight / totalFlour * 100).toFixed(1)}%</span>`;
+    rowsDiv.appendChild(div);
+  });
+  
+  document.getElementById('totalWeight').textContent = totalWeight.toFixed(1) + 'g';
+  document.getElementById('result').classList.add('show');
+  
+  // Store in localStorage
+  const state = {totalFlour, hydration, salt, yeast, starter, oliveOil, sugar, water, saltW, yeastW, starterW, oliveOilW, sugarW, totalWeight};
+  localStorage.setItem('formulaTemplateState', JSON.stringify(state));
+});
+
+window.addEventListener('load', function() {
+  const saved = localStorage.getItem('formulaTemplateState');
+  if (saved) {
+    const state = JSON.parse(saved);
+    document.getElementById('totalFlour').value = state.totalFlour;
+    document.getElementById('hydrationPct').value = state.hydration;
+    document.getElementById('saltPct').value = state.salt;
+    document.getElementById('yeastPct').value = state.yeast;
+    document.getElementById('starterPct').value = state.starter;
+    document.getElementById('oliveOilPct').value = state.oliveOil;
+    document.getElementById('sugarPct').value = state.sugar;
+    document.getElementById('formForm').dispatchEvent(new Event('submit'));
+  }
+});
+</script>
+</body>
+</html>

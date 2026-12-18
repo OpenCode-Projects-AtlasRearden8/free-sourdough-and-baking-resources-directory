@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baker's Percentage Calculator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #2c2c2c; background: #fafafa; padding: 2rem; max-width: 600px; margin: 0 auto; }
+  h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; color: #1a1a1a; }
+  .subtitle { color: #555; font-size: 1rem; margin-bottom: 2rem; }
+  .form-group { margin: 1.5rem 0; }
+  .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+  .form-group input { width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1.1rem; font-family: inherit; background: white; }
+  .form-group input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px #eff6ff; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .form-row .form-group { margin: 0; }
+  .result-card { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 1.5rem; margin-top: 2rem; display: none; }
+  .result-card.show { display: block; }
+  .result-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; align-items: center; margin: 0.5rem 0; font-size: 1rem; }
+  .result-label { color: #374151; }
+  .result-value { font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; color: #1a1a1a; font-weight: 600; min-width: 80px; text-align: right; }
+  .result-percent { color: #6b7280; font-size: 0.85rem; margin-left: 0.5rem; }
+  .btn { width: 100%; padding: 1rem; background: #2563eb; color: white; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-top: 1rem; }
+  .btn:hover { background: #1d4ed8; }
+  .note { color: #666; font-size: 0.8rem; margin-top: 1rem; }
+  .formula-display { margin: 1rem 0; padding: 1rem; background: #f3f4f6; border-radius: 6px; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.9rem; }
+  .percentage-input { width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; text-align: center; }
+  .percentage-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px #eff6ff; }
+</style>
+</head>
+<body>
+<h1>Baker's Percentage Calculator</h1>
+<p class="subtitle">Enter flour weight and ingredient percentages. All calculations done offline. No data leaves your device.</p>
+
+<form id="calcForm">
+  <div class="form-group">
+    <label for="flourWeight">Flour weight (g)</label>
+    <input type="number" id="flourWeight" class="percentage-input" min="1" value="1000" required>
+  </div>
+
+  <div class="form-group">
+    <label for="hydration">Hydration (%)</label>
+    <input type="number" id="hydration" class="percentage-input" min="1" max="100" value="72" required>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="salt">Salt (%)</label>
+      <input type="number" id="salt" class="percentage-input" min="0" max="10" value="2" required>
+    </div>
+    <div class="form-group">
+      <label for="yeast">Yeast (%)</label>
+      <input type="number" id="yeast" class="percentage-input" min="0" max="10" value="1" required>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="starter">Starter (% of flour)</label>
+    <input type="number" id="starter" class="percentage-input" min="0" max="50" value="20" required>
+  </div>
+
+  <button type="submit" class="btn">Calculate</button>
+</form>
+
+<div id="result" class="result-card">
+  <h2>Recipe (for {:dg} g flour)</h2>
+  <div class="formula-display" id="formulaDisplay"></div>
+  <div id="resultsBody"></div>
+</div>
+
+<script>
+document.getElementById('calcForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const flourWeight = parseFloat(document.getElementById('flourWeight').value);
+  const hydration = parseFloat(document.getElementById('hydration').value);
+  const salt = parseFloat(document.getElementById('salt').value);
+  const yeast = parseFloat(document.getElementById('yeast').value);
+  const starter = parseFloat(document.getElementById('starter').value);
+  
+  const waterWeight = flourWeight * hydration / 100;
+  const saltWeight = flourWeight * salt / 100;
+  const yeastWeight = flourWeight * yeast / 100;
+  const starterWeight = flourWeight * starter / 100;
+  
+  const totalWeight = flourWeight + waterWeight + saltWeight + yeastWeight + starterWeight;
+  
+  const display = `${flourWeight}g flour, ${waterWeight}g water (${hydration}%), ${saltWeight}g salt (${salt}%), ${yeastWeight}g yeast (${yeast}%), ${starterWeight}g starter (${starter}%)`;
+  document.getElementById('formulaDisplay').textContent = display;
+  
+  const rows = [
+    ['Flour', flourWeight],
+    ['Water', waterWeight],
+    ['Salt', saltWeight],
+    ['Yeast', yeastWeight],
+    ['Starter', starterWeight],
+    ['Total dough', totalWeight]
+  ];
+  
+  const tbody = document.getElementById('resultsBody');
+  tbody.innerHTML = '';
+  rows.forEach(([label, weight]) => {
+    const tr = document.createElement('div');
+    tr.className = 'result-row';
+    tr.innerHTML = `<span class="result-label">${label}</span><span class="result-value">${weight.toFixed(1)}g</span><span class="result-percent">${weight / flourWeight * 100}%</span>`;
+    tbody.appendChild(tr);
+  });
+  
+  document.getElementById('result').classList.add('show');
+  
+  // Store in localStorage for persistence
+  const state = {flourWeight, hydration, salt, yeast, starter, waterWeight, saltWeight, yeastWeight, starterWeight, totalWeight};
+  localStorage.setItem('bakerCalcState', JSON.stringify(state));
+});
+
+// Restore previous state on load
+window.addEventListener('load', function() {
+  const saved = localStorage.getItem('bakerCalcState');
+  if (saved) {
+    const state = JSON.parse(saved);
+    document.getElementById('flourWeight').value = state.flourWeight;
+    document.getElementById('hydration').value = state.hydration;
+    document.getElementById('salt').value = state.salt;
+    document.getElementById('yeast').value = state.yeast;
+    document.getElementById('starter').value = state.starter;
+    // Recalculate
+    document.getElementById('calcForm').dispatchEvent(new Event('submit'));
+  }
+});
+</script>
+</body>
+</html>

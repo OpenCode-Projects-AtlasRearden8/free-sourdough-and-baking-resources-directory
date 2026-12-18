@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Sourdough and Baking Resources Directory</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #2c2c2c; background: #fafafa; padding: 2rem; max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; color: #1a1a1a; }
+  h2 { font-size: 1.5rem; font-weight: 600; margin: 2rem 0 1rem; color: #2c2c2c; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.3rem; }
+  h3 { font-size: 1.2rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+  p { margin: 0.75rem 0; }
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .subtitle { color: #555; font-size: 1.1rem; margin-bottom: 2rem; }
+  .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 0.5rem; margin-bottom: 0.5rem; }
+  .badge-beginner { background: #dcfce7; color: #166534; }
+  .badge-intermediate { background: #fef3c7; color: #92400e; }
+  .badge-advanced { background: #fee2e2; color: #991b1b; }
+  .badge-all { background: #e0e7ff; color: #3730a3; }
+  .card { background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .card-meta { font-size: 0.85rem; color: #666; margin-bottom: 0.75rem; }
+  .tag { display: inline-block; background: #f3f4f6; color: #374151; padding: 0.15rem 0.5rem; border-radius: 3px; font-size: 0.75rem; margin-right: 0.3rem; margin-bottom: 0.3rem; }
+  .section { margin: 2rem 0; }
+  .footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #e5e5e5; color: #666; font-size: 0.9rem; text-align: center; }
+  .command { background: #1e1e1e; color: #d4d4d4; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; font-size: 0.85rem; overflow-x: auto; margin: 0.5rem 0; white-space: pre; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+</style>
+</head>
+<body>
+<h1>Free Sourdough and Baking Resources Directory</h1>
+<p class="subtitle">Markdown guides + static HTML tools for home bakers avoiding paid courses. All content free, offline-first, no email capture, no tracking.</p>
+
+<section class="section">
+<h2>Written Guides (Markdown)</h2>
+<div class="grid">
+<div class="card">
+<div class="card-title">The Free Sourdough Starter Guide</div>
+<div class="card-meta"><span class="badge badge-beginner">Beginner</span> 3,200+ words · 7–14 days to establish</div>
+<p>Day-by-step starter creation from scratch, maintenance feeding schedules, troubleshooting, the float test, using discard, and scam-awareness for starter kits.</p>
+<a href="../docs/sourdough-starter-guide.md">Read guide →</a>
+</div>
+<div class="card">
+<div class="card-title">Baker's Percentage: The Free Complete Guide</div>
+<div class="card-meta"><span class="badge badge-beginner">Beginner</span><span class="badge badge-intermediate">Intermediate</span> 3,200+ words</div>
+<p>What baker's percentage is, how to convert recipes, hydration ranges, salt and yeast guidance, whole grain adjustments, scaling formulas, and a companion calculator.</p>
+<a href="../docs/bakers-percentage-guide.md">Read guide →</a>
+</div>
+<div class="card">
+<div class="card-title">Your First Sourdough Loaf</div>
+<div class="card-meta"><span class="badge badge-beginner">Beginner</span> 3,200+ words · Requires established starter</div>
+<p>Complete workflow for mixing, bulk fermentation, shaping, final proof, scoring, and baking in a Dutch oven or on a baking sheet. Troubleshooting and scaling included.</p>
+<a href="../docs/first-loaf-guide.md">Read guide →</a>
+</div>
+<div class="card">
+<div class="card-title">Free Resources Directory</div>
+<div class="card-meta"><span class="badge badge-all">All Levels</span> 2,500+ words</div>
+<p>This directory: guides, calculators, forums, video tutorials, and printable pages with skill/equipment/dietary filters.</p>
+<a href="../docs/free-resources-directory.md">Read guide →</a>
+</div>
+<div class="card">
+<div class="card-title">Scam-Awareness for Home Bakers</div>
+<div class="card-meta"><span class="badge badge-beginner">Beginner</span><span class="badge badge-intermediate">Intermediate</span> 2,800+ words</div>
+<p>Exposes common upsells and scams: overpriced starter kits, "secret recipe" memberships, fake "authentic" courses, and affiliate-heavy blog posts.</p>
+<a href="../docs/scam-awareness.md">Read guide →</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2>Static HTML Tools (Work Offline)</h2>
+<div class="grid">
+<div class="card">
+<div class="card-title">Baker's Percentage Calculator</div>
+<div class="card-meta"><span class="badge badge-beginner">Beginner</span> No dependencies · localStorage only</div>
+<p>Enter flour weight and percentages; get instant ingredient weights. Vanilla JS, no frameworks, works completely offline.</p>
+<a href="calculator.html">Open calculator →</a>
+</div>
+<div class="card">
+<div class="card-title">Printable Starter-Feeding Log</div>
+<div class="card-meta"><span class="badge badge-beginner">Beginner</span> Printer-friendly · PDF-ready</div>
+<p>Clean feeding log with fields for date, time, feed ratio, starter amount, peak height, notes, and float test results.</p>
+<a href="starter-log.html">Open log →</a>
+</div>
+<div class="card">
+<div class="card-title">Printable Formula Template</div>
+<div class="card-meta"><span class="badge badge-intermediate">Intermediate</span> Auto-calculates gram weights from percentages</div>
+<p>Design your own recipes. Enter flour weight and percentages; template calculates gram weights for water, salt, yeast, and add-ins.</p>
+<a href="formula-template.html">Open template →</a>
+</div>
+<div class="card">
+<div class="card-title">Scam-Awareness Printable Page</div>
+<div class="card-meta"><span class="badge badge-all">All Levels</span> Offline · Print and post</div>
+<p>Standalone page listing common baking scams, how to spot them, and what to do if affected.</p>
+<a href="scam-awareness.html">Open page →</a>
+</div>
+<div class="card">
+<div class="card-title">Bread Baking Checklist</div>
+<div class="card-meta"><span class="badge badge-beginner">Beginner</span> Pre-bake + post-bake · One per session</div>
+<p>Equipment check, ingredient verification, oven preheat, poke test at each stage, scoring, bake time, internal temp, cooling, storage.</p>
+<a href="baking-checklist.html">Open checklist →</a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2>Quick Start (Copy-Paste Commands)</h2>
+<p>Open a terminal in the project root and run:</p>
+<div class="command">cd free-sourdough-and-baking-resources-directory/html</div>
+<div class="command"># Open calculator in default browser (macOS)
+open calculator.html</div>
+<div class="command"># Or on Linux:
+xdg-open calculator.html</div>
+<div class="command"># Or on Windows (PowerShell):
+start calculator.html</div>
+<p>To print any page, open it in your browser and press <strong>Ctrl+P</strong> (or <strong>Cmd+P</strong> on macOS). Select "Save as PDF" or print to paper.</p>
+</section>
+
+<section class="section">
+<h2>Community Forums & Video Tutorials</h2>
+<ul>
+<li><strong>r/Sourdough (Reddit):</strong> Largest English-language community, 2M+ members. "New to Sourdough" stickied post, search before asking.</li>
+<li><strong>The Fresh Loaf Forum:</strong> Technical artisan baking community, high signal-to-noise, extensive GF/vegan archives.</li>
+<li><strong>King Arthur Baking Free Guides:</strong> 100+ free PDF guides (note: commercial site, some require email signup).</li>
+<li><strong>YouTube channels:</strong> Bon Appétit (Sourdough playlist), Andy, The Clever Gardener, Secretly Sarah, Kenji's Sourdough Method (Serious Eats).</li>
+</ul>
+<p>See <a href="../docs/free-resources-directory.md">Free Resources Directory</a> for full details and dietary tags.</p>
+</section>
+
+<footer class="footer">
+<p>Copyright (c) 2026 Asdale Dynamics, LLC. Released under the MIT License.</p>
+<p>Published by Asdale Dynamics, LLC (Indiana, formed Oct 2026). All guides free to read, share, and print. No products sold here.</p>
+</footer>
+</body>
+</html>
